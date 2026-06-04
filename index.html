@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Boss Planner</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@1.601/neodgm/style.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="#home">Final Boss Planner</a>
+      <nav class="site-header__nav" aria-label="주요 메뉴">
+        <a href="#quests">퀘스트</a>
+        <a href="#calendar">캘린더</a>
+        <a href="#focus">집중모드</a>
+        <a href="#record">기록</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <h1 class="sr-only">Final Boss Planner</h1>
+
+      <div class="hero__hud">
+        <div class="hero__player">
+          <span>Lv.<strong id="levelText">1</strong> 산업경영 용사</span>
+          <div class="hud-bar hud-bar--exp" aria-label="경험치">
+            <i id="expBar"></i>
+          </div>
+          <small>EXP <b id="expText">0</b> / 600</small>
+        </div>
+
+        <div class="hero__progress">
+          <span>QUEST CLEAR</span>
+          <strong id="clearText">0 / 6</strong>
+        </div>
+
+        <div class="hero__boss">
+          <span>FINAL BOSS · 기말고사</span>
+          <div class="hud-bar hud-bar--hp" aria-label="보스 체력">
+            <i id="bossHpBar"></i>
+          </div>
+          <small>HP <b id="bossHpText">600</b> / 600</small>
+        </div>
+      </div>
+
+      <div class="battle-stage" aria-label="픽셀 마을에서 기말고사 보스와 대치 중인 전투 장면">
+        <img class="battle-stage__knight" src="assets/pixel-knight.png" alt="검을 들고 보스를 바라보는 픽셀 용사" />
+        <img class="battle-stage__boss" src="assets/pixel-boss.png" alt="빛나는 지팡이를 든 픽셀 마법사 보스" />
+
+        <div class="battle-dialog">
+          <span>MISSION</span>
+          <p id="battleMessage">오늘의 퀘스트를 클리어해서 기말고사 보스의 HP를 깎아내자.</p>
+          <div class="battle-dialog__actions">
+            <a class="pixel-button" href="#quests">퀘스트 시작</a>
+            <a class="pixel-button pixel-button--blue" href="#calendar">일정 등록</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quests" class="section section--dark">
+      <div class="section-title">
+        <p>오늘의 미션</p>
+        <h2>Study Quest</h2>
+        <span>JSON 데이터로 불러온 퀘스트를 완료하면 보스 HP가 줄어든다</span>
+      </div>
+
+      <div id="questGrid" class="quest-grid" aria-live="polite"></div>
+      <p id="questError" class="notice" role="alert"></p>
+    </section>
+
+    <section id="calendar" class="section">
+      <div class="section-title">
+        <p>2026 일정 관리</p>
+        <h2>Quest Calendar</h2>
+        <span>할 일을 등록하면 2026년 캘린더의 선택한 날짜에 표시된다</span>
+      </div>
+
+      <div class="calendar-layout">
+        <form id="todoForm" class="panel todo-form">
+          <h3>New Todo</h3>
+          <label for="todoTitle">할 일</label>
+          <input id="todoTitle" type="text" placeholder="예: 설명서 작성" required />
+
+          <label for="todoDate">날짜</label>
+          <input id="todoDate" type="date" min="2026-01-01" max="2026-12-31" required />
+
+          <button class="pixel-button pixel-button--wide" type="submit">캘린더에 등록</button>
+          <p id="todoMessage" class="notice" role="alert"></p>
+        </form>
+
+        <div class="panel calendar">
+          <div class="calendar__header">
+            <button id="prevMonthBtn" class="square-button" type="button" aria-label="이전 달">◀</button>
+            <h3 id="calendarTitle">2026년 6월</h3>
+            <button id="nextMonthBtn" class="square-button" type="button" aria-label="다음 달">▶</button>
+          </div>
+
+          <div class="calendar__weekdays" aria-hidden="true">
+            <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+          </div>
+          <div id="calendarGrid" class="calendar__grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="focus" class="section section--dark">
+      <div class="section-title">
+        <p>상태 전환</p>
+        <h2>Focus Mode</h2>
+        <span>버튼으로 집중 모드를 켜고, 자동 응원 메시지를 제어한다</span>
+      </div>
+
+      <div class="focus-layout">
+        <article class="panel focus-card">
+          <h3 id="modeTitle">기본 모드</h3>
+          <p id="modeText">퀘스트를 고르고 하나씩 처리할 준비가 되었다.</p>
+          <button id="modeBtn" class="pixel-button" type="button">집중 모드 ON</button>
+        </article>
+
+        <article class="panel cheer-card">
+          <span>자동 응원 메시지</span>
+          <p id="cheerText">완벽보다 제출이 먼저다.</p>
+          <div class="cheer-card__buttons">
+            <button id="stopCheerBtn" class="square-button" type="button">STOP</button>
+            <button id="restartCheerBtn" class="square-button" type="button">START</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="record" class="section">
+      <div class="section-title">
+        <p>공부 기록</p>
+        <h2>Quest Record</h2>
+        <span>직접 만든 공부 계획은 새 퀘스트 카드로 추가된다</span>
+      </div>
+
+      <form id="recordForm" class="panel record-form" novalidate>
+        <div>
+          <label for="subject">과목명</label>
+          <input id="subject" type="text" placeholder="예: 웹퍼블리싱" required />
+        </div>
+        <div>
+          <label for="minutes">공부 시간</label>
+          <input id="minutes" type="number" min="1" placeholder="예: 60" required />
+        </div>
+        <div class="record-form__full">
+          <label for="goal">오늘의 목표</label>
+          <textarea id="goal" rows="4" placeholder="예: 반응형 레이아웃 점검하기" required></textarea>
+        </div>
+        <button class="pixel-button pixel-button--wide record-form__full" type="submit">새 퀘스트 생성</button>
+        <p id="recordMessage" class="notice record-form__full" role="alert"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Final Boss Planner · 웹퍼블리싱 기말 프로젝트</p>
+    <p>HTML · CSS · JavaScript · Fetch API</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

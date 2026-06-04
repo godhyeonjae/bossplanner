@@ -1,0 +1,38 @@
+[
+  {
+    "id": "web-publishing",
+    "tag": "HTML/CSS",
+    "title": "웹퍼블리싱",
+    "description": "최종 페이지 구조를 점검하고 반응형 레이아웃을 확인하기"
+  },
+  {
+    "id": "report",
+    "tag": "REPORT",
+    "title": "설명서 작성",
+    "description": "주제, 사용 기술, 품질 기준, AI 활용 사례를 A4 1장 이내로 정리하기"
+  },
+  {
+    "id": "calendar",
+    "tag": "TODO",
+    "title": "일정 등록",
+    "description": "남은 과제와 시험 일정을 2026 캘린더에 입력하기"
+  },
+  {
+    "id": "review",
+    "tag": "REVIEW",
+    "title": "개념 정리",
+    "description": "헷갈리는 수업 개념과 용어를 한 장 요약본으로 압축하기"
+  },
+  {
+    "id": "focus",
+    "tag": "FOCUS",
+    "title": "집중 루틴",
+    "description": "집중 모드를 켜고 25분 동안 한 가지 퀘스트만 처리하기"
+  },
+  {
+    "id": "deploy",
+    "tag": "DEPLOY",
+    "title": "배포 확인",
+    "description": "제출 전 파일 경로, 이미지 표시, 공개 URL 접속 여부 점검하기"
+  }
+]
